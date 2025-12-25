@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Capital Quiz | Ultimate Challenge</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Animated Background Elements -->
+  <div class="bg-elements" id="bgElements"></div>
+
+  <!-- Streak Indicator (will be shown/hidden by JavaScript) -->
+  <div class="streak-indicator" id="streakIndicator" style="display: none;">
+    <div class="streak-fire">🔥</div>
+    <div class="streak-count" id="streakCount">0 STREAK</div>
+  </div>
+
+  <!-- Feedback Overlays -->
+  <div id="feedbackOverlay"></div>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1><i class="fas fa-globe-americas"></i> WORLD CAPITAL QUIZ</h1>
+      <p>Test your geography knowledge with this stunning interactive quiz!</p>
+    </div>
+
+    <!-- Stats Container -->
+    <div class="stats-container">
+      <div class="stat-card">
+        <h3>Score</h3>
+        <div class="stat-value" id="scoreDisplay">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Lives</h3>
+        <div class="stat-value" id="livesDisplay">3/3</div>
+      </div>
+      <div class="stat-card">
+        <h3>Streak</h3>
+        <div class="stat-value" id="currentStreakDisplay">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Best Streak</h3>
+        <div class="stat-value" id="bestStreakDisplay">0</div>
+      </div>
+    </div>
+
+    <!-- Lives Display -->
+    <div class="lives-container" id="livesContainer">
+      <div class="life" id="life0"></div>
+      <div class="life" id="life1"></div>
+      <div class="life" id="life2"></div>
+    </div>
+
+    <!-- Question Container -->
+    <div class="question-container">
+      <h2>What is the capital of...</h2>
+      <div class="country-name" id="countryName">
+        Loading...
+      </div>
+      
+      <!-- Input Form -->
+      <form id="quizForm">
+        <div class="input-container">
+          <input type="text" id="userInput" 
+                 placeholder="Type the capital city..." 
+                 autofocus autocomplete="off">
+        </div>
+
+        <!-- Hint Display (will be shown/hidden by JavaScript) -->
+        <div class="hint-display" id="hintDisplay" style="display: none;">
+          <h4><i class="fas fa-lightbulb"></i> HINT</h4>
+          <div class="hint-text" id="hintText"></div>
+        </div>
+
+        <!-- Buttons Container -->
+        <div class="buttons-container">
+          <button type="submit" class="btn btn-primary" id="submitButton">
+            <i class="fas fa-paper-plane"></i> SUBMIT ANSWER
+          </button>
+          
+          <button type="button" class="btn btn-secondary" id="hintButton">
+            <i class="fas fa-lightbulb"></i> GET HINT
+          </button>
+          
+          <button type="button" class="btn btn-danger" id="skipButton">
+            <i class="fas fa-forward"></i> SKIP QUESTION
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Game Over Screen (will be shown/hidden by JavaScript) -->
+    <div class="game-over" id="gameOverScreen" style="display: none;">
+      <h2><i class="fas fa-skull-crossbones"></i> GAME OVER</h2>
+      <p>Your final score: <span class="stat-value" id="finalScore">0</span></p>
+      <p>Best streak: <span class="stat-value" id="finalBestStreak">0</span></p>
+      <div class="buttons-container">
+        <button type="button" class="btn btn-primary" id="restartButton">
+          <i class="fas fa-redo"></i> PLAY AGAIN
+        </button>
+      </div>
+    </div>
+
+    <!-- Skipped Message (will be shown/hidden by JavaScript) -->
+    <div class="game-over" id="skippedMessage" style="display: none; background: rgba(255, 193, 7, 0.1); border-color: #ffc107;">
+      <h2><i class="fas fa-exclamation-triangle"></i> QUESTION SKIPPED</h2>
+      <p>You lost 1 life for skipping!</p>
+    </div>
+  </div>
+
+  <!-- JavaScript Files -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
